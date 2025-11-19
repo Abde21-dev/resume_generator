@@ -1,10 +1,13 @@
 from flask import Flask, render_template, request
 import requests
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
-# 👉 À remplacer par l'URL de ton webhook Make
-MAKE_WEBHOOK_URL = "https://hook.eu2.make.com/3pasq2nh1lxwdh4xgxyeqrke1aiuvs29"
+MAKE_WEBHOOK_URL = os.getenv("MAKE_WEBHOOK_URL")
 
 
 @app.route("/", methods=["GET", "POST"])
