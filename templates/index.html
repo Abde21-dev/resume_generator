@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Formulaire → Webhook Make</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="card">
+            <h1>Demande de résumé de livre</h1>
+            <p class="subtitle">
+                Choisis un livre, une langue, un type de résumé et ton e-mail.
+            </p>
+
+            <!-- Bannière de succès -->
+            {% if success %}
+                <div id="success-banner" class="banner banner-success">
+                    <span class="banner-icon">✅</span>
+                    <span>Formulaire envoyé avec succès !</span>
+                </div>
+            {% endif %}
+
+            <!-- Bannière d'erreur -->
+            {% if error %}
+                <div class="banner banner-error">
+                    <span class="banner-icon">⚠️</span>
+                    <span>{{ error }}</span>
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                <div>
+                    <label for="titre_livre">Titre du livre</label>
+                    <select id="titre_livre" name="titre_livre" required>
+                        <option value="" disabled selected>— Sélectionner un livre —</option>
+                        {% for titre in titres %}
+                            <option value="{{ titre }}">{{ titre }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="langue">Langue</label>
+                    <select id="langue" name="langue" required>
+                        <option value="" disabled selected>— Sélectionner une langue —</option>
+                        {% for l in langues %}
+                            <option value="{{ l }}">{{ l }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="type_resume">Type de résumé</label>
+                    <select id="type_resume" name="type_resume" required>
+                        <option value="" disabled selected>— Sélectionner un type —</option>
+                        {% for t in types_resume %}
+                            <option value="{{ t }}">{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="email">Adresse e-mail</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="exemple@domaine.com"
+                        required
+                        style="width:100%; padding:8px; border-radius:10px; border:1px solid #cbd5e1;"
+                    >
+                </div>
+
+                <button type="submit">Envoyer la demande</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Masquer automatiquement la bannière de succès après quelques secondes
+        window.addEventListener("DOMContentLoaded", function () {
+            const banner = document.getElementById("success-banner");
+            if (banner) {
+                setTimeout(function () {
+                    banner.style.transition = "opacity 0.5s";
+                    banner.style.opacity = "0";
+                }, 2500);
+
+                setTimeout(function () {
+                    if (banner && banner.parentNode) {
+                        banner.parentNode.removeChild(banner);
+                    }
+                }, 3200);
+            }
+        });
+    </script>
+</body>
+</html>
