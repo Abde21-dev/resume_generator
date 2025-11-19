@@ -8,9 +8,10 @@
 <body>
     <div class="page-wrapper">
         <div class="card">
-            <h1>Demande de résumé de livre</h1>
+            <h1>Obtiens ton résumé de livre</h1>
             <p class="subtitle">
-                Choisis un livre, une langue, un type de résumé et ton e-mail.
+                Tape le titre d'un livre, sélectionne une langue et un type de résumé, puis entre ton e-mail.
+                Check ta boite mail ! Le tour est joué !! 
             </p>
 
             <!-- Bannière de succès -->
@@ -33,12 +34,9 @@
 
                 <div>
                     <label for="titre_livre">Titre du livre</label>
-                    <select id="titre_livre" name="titre_livre" required>
-                        <option value="" disabled selected>— Sélectionner un livre —</option>
-                        {% for titre in titres %}
-                            <option value="{{ titre }}">{{ titre }}</option>
-                        {% endfor %}
-                    </select>
+                    <input type="text"id="titre_livre" name="titre_livre" required>
+                        
+                    
                 </div>
 
                 <div>
